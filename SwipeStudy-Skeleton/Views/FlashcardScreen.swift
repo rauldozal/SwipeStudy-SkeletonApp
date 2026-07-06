@@ -75,10 +75,44 @@ struct FlashcardScreen: View {
                     totalCards: flashCards.count,
                     gotItCount: gotItCount,
                     reviewCount: reviewCount,
-                    favoriteCount: favoriteCount)
+                    favoriteCount: favoriteCount
+                )
+                
+                Text("Tap to flip and see the answer. Swipe right for Got It. Swipe left for Review. Long press to Favorite.")
+                    .font(.system(size: 15, weight: .bold))
+                    .foregroundStyle(.gray)
+                    .multilineTextAlignment(.center)
+                    .lineSpacing(4)
+                
+                if isComplete {
+                    
+                } else {
+                    FlashcardView(
+                        card: currentCard,
+                        onSwipeRight: markGotIt,
+                        onSwipeLeft: markReview,
+                        onFavorite: toggleFavorite
+                    )
+                    .id(currentCard.id) // this tells swiftUI that each flashcard should be treated as a separate view
+                    .transition(.scale.combined(with: .opacity))
+                }
+                
+                Button {
+                    restartSession()
+                } label: {
+                    Text("Reset Session")
+                        .font(.system(size: 20, weight: .bold))
+                        .foregroundStyle(.white)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 15)
+                        .background(.blue)
+                        .clipShape(RoundedRectangle(cornerRadius: 18))
+                }
             }
             .padding(18)
         }
+        .animation(.easeOut(duration: 0.22), value: isComplete)
+        .animation(.easeOut(duration: 0.22), value: currentIndex)
     }
 }
 
